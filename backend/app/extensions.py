@@ -6,4 +6,11 @@ from flask_cors import CORS
 db = SQLAlchemy()
 jwt = JWTManager()
 ma = Marshmallow()
-cors = CORS()
+
+# 配置 CORS，允许来自前端的所有请求
+cors = CORS(
+    resources={r"/api/*": {"origins": "*"}},
+    supports_credentials=True,
+    allow_headers=["Content-Type", "Authorization"],
+    methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+)
